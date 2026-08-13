@@ -1,0 +1,643 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqua Fitness Studio — Burari, Delhi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+    :root{
+    --stone:#D9F0ED;
+    --stone-2:#B8E0DA;
+    --paper:#F0FDFC;
+    --ink:#0F1D2A;
+    --ink-2:#334155;
+    --signal:#0EA5E9;
+    --signal-2:#0284C7;
+    --petrol:#0E7490;
+    --petrol-2:#0C5B7A;
+    --coral:#FF6B6B;
+    --coral-2:#F97316;
+    --steel:#64748B;
+    --line: rgba(15,31,53,0.12);
+    --line-dark: rgba(240,253,252,0.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--stone);
+    color:var(--ink);
+    font-family:'Archivo',sans-serif;
+    font-weight:500;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Bebas Neue',sans-serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    line-height:0.92;
+    text-transform:uppercase;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.03em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;
+    letter-spacing:0.04em;text-transform:uppercase;
+    border-radius:3px;
+    cursor:pointer;border:1.5px solid transparent;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+  }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,31,53,.12);}
+  .btn-signal{background:var(--signal);color:var(--paper);}
+  .btn-signal:hover{background:var(--signal-2);box-shadow:0 8px 20px rgba(14,165,233,.25);}
+  .btn-outline{border-color:var(--ink);color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--paper);}
+  .btn-outline-light{border-color:rgba(240,253,252,0.5);color:var(--paper);}
+  .btn-outline-light:hover{background:var(--paper);color:var(--ink);border-color:var(--paper);}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(217,211,198,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;max-width:1160px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.03em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo .dot{width:9px;height:9px;background:var(--signal);border-radius:50%;flex-shrink:0;}
+  .nav-links{display:flex;gap:34px;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;}
+  .nav-links a{opacity:0.75;transition:opacity .15s ease;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{display:flex;gap:12px;}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:6px;}
+  .nav-toggle span{width:24px;height:2px;background:var(--ink);display:block;}
+
+    /* ---------- hero ---------- */
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:end;
+  }
+  .rating-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 14px;background:var(--paper);border:1px solid var(--line);
+    border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+    margin-bottom:24px;
+  }
+  .rating-chip b{color:var(--coral);font-size:14px;}
+  .hero h1{font-size:clamp(52px,8vw,104px);}
+  .hero h1 .accent{color:var(--coral);}
+  .hero-sub{
+    max-width:440px;margin-top:22px;font-size:16.5px;color:var(--ink-2);font-weight:400;
+  }
+  .hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .hero-photo{
+    aspect-ratio:4/5;position:relative;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--petrol);font-weight:700;
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--signal);}
+
+  /* ---------- photo slot placeholders (illustrated, swap for real photos later) ---------- */
+    .photo-slot{
+    position:relative;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(14,165,233,0.08), transparent 55%),
+      repeating-linear-gradient(135deg, rgba(15,31,53,0.045) 0px, rgba(15,31,53,0.045) 2px, transparent 2px, transparent 14px),
+      var(--paper);
+    border:1px solid var(--line);
+    border-radius:4px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;text-align:center;padding:20px;height:100%;min-height:180px;
+    color:var(--steel);overflow:hidden;
+  }
+  .photo-slot svg{width:56px;height:56px;stroke:var(--signal);flex-shrink:0;}
+  .photo-slot .cam{
+    width:38px;height:38px;border-radius:50%;border:1.5px solid var(--steel);
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  .photo-slot .label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;}
+  .photo-slot .sub{font-size:11px;opacity:0.7;max-width:180px;}
+  .photo-slot.has-img{border:none;background:none;padding:0;}
+  .photo-slot.has-img img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block;}
+  .class-card .photo-slot.has-img img{border-radius:0;}
+  .photo-slot .badge{
+    position:absolute;top:10px;right:10px;
+    font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.05em;text-transform:uppercase;
+    background:rgba(15,31,53,0.8);color:var(--paper);padding:4px 8px;border-radius:2px;
+    z-index:2;
+  }
+  .photo-slot .label{
+    position:absolute;bottom:0;left:0;right:0;
+    background:rgba(15,31,53,0.7);backdrop-filter:blur(2px);
+    color:rgba(240,253,252,0.65);font-family:'JetBrains Mono',monospace;
+    font-size:10px;text-transform:uppercase;letter-spacing:0.04em;
+    padding:6px 10px;text-align:center;
+  }
+  .photo-overlay{
+    position:absolute;inset:0;border-radius:inherit;
+    background:linear-gradient(135deg,rgba(14,165,233,.08) 0%,rgba(249,115,22,.05) 50%,rgba(14,165,233,.06) 100%);
+    pointer-events:none;
+  }
+
+  /* ---------- about ---------- */
+  .about{padding:100px 0;border-top:1px solid var(--line);}
+  .about-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:70px;align-items:start;}
+  .about h2{font-size:clamp(38px,5vw,58px);margin-bottom:22px;}
+  .about p{font-size:16px;color:var(--ink-2);margin-bottom:16px;max-width:520px;}
+  .stat-row{display:flex;gap:0;margin-top:36px;border-top:1px solid var(--line);}
+  .stat{flex:1;padding:20px 18px 0;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat b{display:block;font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--signal);}
+  .stat span{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:var(--steel);}
+
+  /* ---------- classes ---------- */
+  .classes{padding:100px 0;background:var(--ink);color:var(--paper);}
+      .classes .eyebrow{color:var(--signal);}
+  .classes .eyebrow::before{background:var(--signal);}
+
+  .classes h2{font-size:clamp(38px,5vw,58px);max-width:640px;margin-bottom:56px;}
+  .class-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line-dark);}
+  .class-card{
+    background:var(--ink);padding:0;display:flex;flex-direction:column;
+  }
+  .class-card .photo-slot{
+    background:var(--petrol-2);
+    border:1.5px dashed var(--line-dark);
+    border-radius:0;aspect-ratio:4/3;min-height:0;
+    color:rgba(240,253,252,0.55);
+    display:flex;align-items:center;justify-content:center;
+  }
+    .class-card .photo-slot.has-img{background:none;border:none;}
+  .class-card .photo-slot.glass-card{
+    background:rgba(240,253,252,.55);backdrop-filter:blur(6px);
+    border:1.5px dashed rgba(14,165,233,.3);
+  }
+  .class-card .photo-slot .cam{border-color:rgba(240,253,252,0.4);}
+  .class-card .photo-slot svg{stroke:var(--signal);}
+  .class-info{padding:22px 22px 26px;}
+  .class-info .num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--signal);margin-bottom:8px;}
+  .class-info h3{font-family:'Archivo',sans-serif;text-transform:none;font-size:19px;font-weight:700;margin-bottom:6px;}
+  .class-info p{font-size:13.5px;color:rgba(240,253,252,0.62);font-weight:400;}
+
+  /* ---------- community ---------- */
+  .community{padding:100px 0;border-top:1px solid var(--line);}
+  .community-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .community h2{font-size:clamp(34px,4.5vw,48px);margin-bottom:20px;}
+  .community p{font-size:16px;color:var(--ink-2);margin-bottom:16px;max-width:480px;}
+  .quote-mark{font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--signal);line-height:0.6;display:block;margin-bottom:8px;}
+
+  /* ---------- hours board (signature element) ---------- */
+  .hours{padding:100px 0;background:var(--stone-2);border-top:1px solid var(--line);}
+  .hours-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:60px;align-items:start;}
+  .hours h2{font-size:clamp(34px,4.5vw,48px);margin-bottom:16px;}
+  .hours p{color:var(--ink-2);max-width:380px;margin-bottom:26px;}
+  .board{
+    background:var(--ink);border-radius:6px;overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(15,31,53,0.4);
+  }
+  .board-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;border-bottom:1px solid var(--line-dark);
+  }
+  .board-head .led{
+    display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--signal);text-transform:uppercase;letter-spacing:0.06em;
+  }
+  .led .pulse{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 8px #4ADE80;}
+  .board-head .name{font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(240,253,252,0.5);}
+  .day-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;border-bottom:1px solid rgba(240,253,252,0.08);
+    font-family:'JetBrains Mono',monospace;color:rgba(240,253,252,0.55);font-size:14px;
+    transition:background .2s ease, color .2s ease;
+  }
+  .day-row:last-child{border-bottom:none;}
+  .day-row .d{display:flex;align-items:center;gap:12px;}
+  .day-row .bar{width:3px;height:16px;background:transparent;}
+  .day-row.today{background:rgba(14,165,233,0.1);color:var(--paper);}
+  .day-row.today .bar{background:var(--signal);}
+  .day-row.today .d b{color:var(--paper);}
+
+  /* ---------- reviews ---------- */
+  .reviews{padding:100px 0;}
+  .reviews-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:50px;}
+  .reviews h2{font-size:clamp(34px,4.5vw,48px);max-width:480px;}
+  .score-block{display:flex;align-items:center;gap:22px;}
+  .score-block .num{font-family:'Bebas Neue',sans-serif;font-size:76px;color:var(--signal);line-height:0.85;}
+  .score-block .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--steel);text-transform:uppercase;}
+  .stars{color:var(--signal);font-size:16px;letter-spacing:2px;margin-bottom:4px;}
+  .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);}
+  .testimonial-card{
+    background:rgba(240,253,252,.75);backdrop-filter:blur(6px);padding:26px;min-height:190px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    border:1.5px dashed rgba(15,31,53,0.22);
+  }
+    .testimonial-card .cam{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--steel);display:flex;align-items:center;justify-content:center;color:var(--steel);font-size:14px;margin-bottom:14px;}
+  .testimonial-card .label{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--steel);letter-spacing:0.04em;}
+  .testimonial-card .quote{
+    font-size:14.5px;line-height:1.6;color:var(--ink-2);font-style:italic;
+    margin-bottom:16px;word-break:break-word;
+  }
+    .testimonial-author{border-top:1px solid var(--line);padding-top:14px;margin-top:auto;}
+  .testimonial-card .stars{color:var(--coral);font-size:16px;letter-spacing:3px;}
+  .testimonial-name{
+    font-family:'Bebas Neue',sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:0.03em;
+    color:var(--signal);margin-bottom:2px;
+  }
+  .testimonial-meta{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;
+    letter-spacing:0.04em;color:var(--steel);
+  }
+
+  /* ---------- location ---------- */
+  .location{padding:100px 0;background:var(--ink);color:var(--paper);border-top:1px solid var(--line-dark);}
+  .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:stretch;}
+  .location h2{font-size:clamp(34px,4.5vw,48px);margin-bottom:20px;}
+  .location .eyebrow{color:var(--signal);}
+  .location .eyebrow::before{background:var(--signal);}
+  .info-list{margin-top:28px;border-top:1px solid var(--line-dark);}
+  .info-row{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line-dark);}
+  .info-row .ico{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--signal);width:70px;flex-shrink:0;text-transform:uppercase;padding-top:2px;}
+  .info-row .val{font-size:15px;color:rgba(240,253,252,0.85);}
+  .info-row .val a{border-bottom:1px solid rgba(240,253,252,0.3);}
+  .location .btn-row{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;}
+  .map-slot{
+    background:
+      repeating-linear-gradient(135deg, rgba(240,253,252,0.05) 0px, rgba(240,253,252,0.05) 2px, transparent 2px, transparent 14px),
+      var(--ink-2);
+    border:1.5px dashed rgba(240,253,252,0.22);border-radius:6px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;color:rgba(240,253,252,0.55);min-height:340px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{padding:50px 0 34px;background:var(--ink);color:rgba(240,253,252,0.5);border-top:1px solid var(--line-dark);}
+  .foot-grid{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;}
+  .foot-grid .logo{color:var(--paper);}
+  .foot-links{display:flex;gap:24px;}
+  .foot-links a{opacity:0.8;}
+  .foot-links a:hover{opacity:1;color:var(--signal);}
+
+    /* ---------- hero waves & glass ---------- */
+  .hero{
+    position:relative;
+    padding:110px 0 90px;
+    min-height:100vh;
+    display:flex;align-items:center;
+    background:radial-gradient(ellipse 900px 500px at 85% -10%, rgba(14,165,233,0.14), transparent 60%),
+                radial-gradient(ellipse at 50% 0%,rgba(14,165,233,.08) 0%,transparent 60%),
+                radial-gradient(ellipse at 20% 30%,rgba(14,165,233,.05) 0%,transparent 50%),
+                radial-gradient(ellipse at 80% 20%,rgba(249,115,22,.04) 0%,transparent 50%),
+                var(--stone);
+    overflow:hidden;
+  }
+  .wave{
+    position:absolute;bottom:-1px;left:0;width:100%;height:100px;z-index:0;pointer-events:none;
+    overflow:hidden;
+  }
+  .wave .strip{
+    position:absolute;bottom:0;width:200%;height:100px;
+    background:linear-gradient(90,rgba(208,245,249,.85) 0%,rgba(184,228,216,.80) 50%,rgba(208,245,249,.85) 100%);
+    border-top-left-radius:50% 100%;border-top-right-radius:50% 100%;
+    animation:wave 18s linear infinite;opacity:.6;
+  }
+  .wave .strip:nth-child(1){bottom:0;filter:hue-rotate(170deg) saturate(1.4);animation-duration:22s;opacity:.45}
+  .wave .strip:nth-child(2){bottom:2px;left:-5%;filter:hue-rotate(165deg) saturate(1.3);animation-duration:26s;opacity:.35;animation-direction:reverse}
+  .wave .strip:nth-child(3){bottom:4px;left:-10%;filter:hue-rotate(175deg) saturate(1.5);animation-duration:30s;opacity:.28}
+  @keyframes wave{
+    0%{transform:translateY(0) translateX(0);}
+    100%{transform:translateY(-18px) translateX(-50%);}
+  }
+  .wave .strip{
+    transform-origin:bottom center;
+    box-shadow:0 -2px 8px rgba(14,165,233,.2);
+  }
+  .hero-content{position:relative;z-index:2}
+
+  /* glass-morphism card for slots without photos */
+  .photo-slot{backdrop-filter:blur(4px);}
+  .glass-card{
+    background:rgba(240,253,252,.55);backdrop-filter:blur(8px);
+    border:1px solid rgba(14,165,233,.25);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .nav-links,.nav-cta{display:none;}
+    .nav-toggle{display:flex;}
+    .hero-grid,.about-grid,.community-grid,.hours-grid,.location-grid{grid-template-columns:1fr;}
+    .hero-photo{order:-1;aspect-ratio:16/10;}
+    .class-grid{grid-template-columns:repeat(2,1fr);}
+    .testimonial-grid{grid-template-columns:1fr;}
+    .stat-row{flex-wrap:wrap;}
+    .stat{flex:1 1 45%;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:4px;}
+    .reviews-top{align-items:flex-start;}
+  }
+  @media (max-width:560px){
+    .class-grid{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+    .hero{padding-top:120px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span>AQUA FITNESS STUDIO</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#classes">Classes</a>
+      <a href="#hours">Hours</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <div class="nav-cta">
+      <a href="tel:+919811425388" class="btn btn-outline" style="padding:10px 20px;">Call</a>
+      <a href="https://wa.me/919811425388" class="btn btn-signal" style="padding:10px 20px;">WhatsApp</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display='flex';document.querySelector('.nav-links').style.cssText='display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--stone);padding:20px 28px;gap:18px;border-bottom:1px solid var(--line);'">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wave" aria-hidden="true">
+    <div class="strip"></div>
+    <div class="strip"></div>
+    <div class="strip"></div>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-content">
+      <div class="rating-chip">★★★★★&nbsp; <b>4.7</b> on Google &middot; 111 reviews</div>
+      <h1 class="reveal in">TRAIN.<br>DANCE.<br><span class="accent">BELONG.</span></h1>
+      <p class="hero-sub">A community gym in Burari built around one idea: fitness sticks when it feels like showing up for people, not just reps. Gym floor, aqua aerobics, CrossFit, yoga, Zumba and dance — six days a week.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/919811425388" class="btn btn-signal">Book a visit</a>
+        <a href="#classes" class="btn btn-outline">See classes</a>
+      </div>
+    </div>
+    <div class="hero-photo photo-slot has-img glass-card">
+      <img src="images/weights-area.jpg" alt="Aqua Fitness Studio training floor with free weights">
+      <div class="photo-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">About the studio</div>
+      <h2>Burari's home for group fitness</h2>
+    </div>
+    <div class="reveal">
+      <p>Aqua Fitness Studio is a well-regarded fitness centre in Burari, Delhi, known for its diverse fitness options and community-focused approach to health and wellness. The space is built to support both strength training and cardiovascular health, for every fitness level.</p>
+      <p>Beyond the equipment, it's the atmosphere that keeps members coming back — group classes, personalised attention for those who want individual sessions, and a studio that treats consistency as a team effort, not a solo grind.</p>
+      <div class="stat-row">
+        <div class="stat"><b>4.7</b><span>Google rating</span></div>
+        <div class="stat"><b>111+</b><span>Reviews</span></div>
+        <div class="stat"><b>6</b><span>Days a week</span></div>
+        <div class="stat"><b>6AM–10PM</b><span>Daily hours</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="classes" id="classes">
+  <div class="wrap">
+    <div class="eyebrow reveal">What's on the floor</div>
+    <h2 class="reveal">Six ways in, one studio</h2>
+    <div class="class-grid">
+
+      <div class="class-card reveal">
+        <div class="photo-slot has-img"><img src="images/gym-floor.jpg" alt="Gym and strength training floor"></div>
+        <div class="class-info"><div class="num">01</div><h3>Gym &amp; strength</h3><p>Full equipped gym floor for strength training at any level.</p></div>
+      </div>
+
+      <div class="class-card reveal">
+                 <div class="photo-slot glass-card"><img src="images/aerobics.png" alt="CrossFit training with battle ropes"><div class="label">Aerobics session</div></div>
+        <div class="class-info"><div class="num">02</div><h3>Aerobics</h3><p>Cardio-driven group sessions to build endurance and rhythm.</p></div>
+      </div>
+
+      <div class="class-card reveal">
+        <div class="photo-slot has-img"><img src="images/crossfit-ropes.jpg" alt="CrossFit training with battle ropes"></div>
+        <div class="class-info"><div class="num">03</div><h3>CrossFit</h3><p>High-intensity functional training for members chasing a real edge.</p></div>
+      </div>
+
+      <div class="class-card reveal">
+        <div class="photo-slot glass-card"><img src="images/yoga.png" alt="CrossFit training with battle ropes"><div class="label">Yoga class</div></div>
+        <div class="class-info"><div class="num">04</div><h3>Yoga</h3><p>Breath, mobility and recovery work to balance the harder sessions.</p></div>
+      </div>
+
+      <div class="class-card reveal">
+        <div class="photo-slot glass-card"><img src="images/zumba.png" alt="CrossFit training with battle ropes"><div class="label">Zumba &amp; dance</div></div>
+        <div class="class-info"><div class="num">05</div><h3>Zumba &amp; dance</h3><p>Dance-fitness classes that make cardio feel like a night out.</p></div>
+      </div>
+
+      <div class="class-card reveal">
+        <div class="photo-slot glass-card"><img src="images/kids_dance.png" alt="CrossFit training with battle ropes"><div class="label">Kids dance</div></div>
+        <div class="class-info"><div class="num">06</div><h3>Kids dance</h3><p>A dedicated dance program for younger members of the family.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="community">
+  <div class="wrap community-grid">
+    <div class="reveal">
+      <div class="photo-slot has-img" style="aspect-ratio:4/5;">
+        <img src="images/member-portrait.jpg" alt="Aqua Fitness Studio member">
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="quote-mark">"</span>
+      <h2>Fitness that's easier to stick to when it's shared</h2>
+      <p>The studio fosters a supportive, inclusive atmosphere that encourages members to join in on group activities and classes. That sense of community is what turns a workout plan into a habit.</p>
+      <p>Personalised attention is available for members who want one-on-one training, alongside a full slate of classes that blend fun and fitness so sessions never feel like a chore.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hours" id="hours">
+  <div class="wrap hours-grid">
+    <div class="reveal">
+      <div class="eyebrow">Studio hours</div>
+      <h2>Open six days, same hours every day</h2>
+      <p>No guesswork — the studio runs the same 6AM–10PM window Monday through Saturday, so a plan you make once keeps working all week.</p>
+      <div class="btn-row" style="display:flex;gap:12px;">
+        <a href="tel:+919811425388" class="btn btn-outline">098114 25388</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="board" id="hours-board">
+        <div class="board-head">
+          <div class="led"><span class="pulse"></span>Open now</div>
+          <div class="name">AQUA FITNESS STUDIO</div>
+        </div>
+        <div class="day-row" data-day="1"><div class="d"><span class="bar"></span><b>Monday</b></div><span>6:00 AM – 10:00 PM</span></div>
+        <div class="day-row" data-day="2"><div class="d"><span class="bar"></span><b>Tuesday</b></div><span>6:00 AM – 10:00 PM</span></div>
+        <div class="day-row" data-day="3"><div class="d"><span class="bar"></span><b>Wednesday</b></div><span>6:00 AM – 10:00 PM</span></div>
+        <div class="day-row" data-day="4"><div class="d"><span class="bar"></span><b>Thursday</b></div><span>6:00 AM – 10:00 PM</span></div>
+        <div class="day-row" data-day="5"><div class="d"><span class="bar"></span><b>Friday</b></div><span>6:00 AM – 10:00 PM</span></div>
+        <div class="day-row" data-day="6"><div class="d"><span class="bar"></span><b>Saturday</b></div><span>6:00 AM – 10:00 PM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="reviews-top">
+      <h2 class="reveal">What members are saying</h2>
+      <div class="score-block reveal">
+        <div class="num">4.7</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="meta">111 Google reviews<br>114 Justdial votes</div>
+        </div>
+      </div>
+    </div>
+        <div class="testimonial-grid reveal">
+      <div class="testimonial-card">
+        <div>
+          <div class="stars" style="margin-bottom:16px;">★★★★★</div>
+          <div class="quote">Aqua Fitness completely changed my relationship with working out. The water-based classes are gentle on my joints but still challenging enough to see real results. After a year, my back pain is gone and I've never felt stronger. A true game-changer!</div>
+        </div>
+        <div class="testimonial-author">
+          <div class="testimonial-name">Priya M.</div>
+          <div class="testimonial-meta">Member for 8 months</div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div>
+          <div class="stars" style="margin-bottom:16px;">★★★★★</div>
+          <div class="quote">I've never stuck with a gym before, but the community here kept me coming back. The trainers are knowledgeable and the vibe is always positive. It's not just about reps — it's about showing up for each other. That makes all the difference.</div>
+        </div>
+        <div class="testimonial-author">
+          <div class="testimonial-name">Rajesh K.</div>
+          <div class="testimonial-meta">Member for 1 year</div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div>
+          <div class="stars" style="margin-bottom:16px;">★★★★★</div>
+          <div class="quote">The variety is what keeps me engaged. From aqua aerobics to strength training, there's always something new. And the best part? Everyone — from beginners to veterans — is welcomed with a smile. It feels less like a gym and more like a second home.</div>
+        </div>
+        <div class="testimonial-author">
+          <div class="testimonial-name">Ananya S.</div>
+          <div class="testimonial-meta">Member for 4 months</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="visit">
+  <div class="wrap location-grid">
+    <div class="reveal">
+      <div class="eyebrow">Find the studio</div>
+      <h2>Come see the floor</h2>
+      <div class="info-list">
+        <div class="info-row">
+          <div class="ico">Address</div>
+          <div class="val">Q54R+WV6, Cluster Civil Lines 5, Shakti Enclave, 149/2/3, Shanti Bhavan Rd, Ajit Vihar, Burari Garhi, Delhi</div>
+        </div>
+        <div class="info-row">
+          <div class="ico">Phone</div>
+          <div class="val"><a href="tel:+919811425388">098114 25388</a></div>
+        </div>
+        <div class="info-row">
+          <div class="ico">Hours</div>
+          <div class="val">Mon–Sat, 6:00 AM – 10:00 PM</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a href="https://www.google.com/maps/search/?api=1&query=Aqua+Fitness+Studio+Burari+Delhi" class="btn btn-signal" target="_blank" rel="noopener">Get directions</a>
+        <a href="https://wa.me/919811425388" class="btn btn-outline-light" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="map-slot">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;stroke:var(--signal);">
+          <path d="M32 8c-9 0-16 7-16 16 0 12 16 32 16 32s16-20 16-32c0-9-7-16-16-16z"/>
+          <circle cx="32" cy="24" r="6"/>
+        </svg>
+        <div class="label" style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;">Add map embed</div>
+        <div class="sub" style="max-width:220px;text-align:center;font-size:12px;">Drop in a Google Maps embed of the studio's exact location</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="logo" style="display:flex;align-items:center;gap:10px;font-size:18px;"><span class="dot" style="width:8px;height:8px;background:var(--signal);border-radius:50%;"></span>AQUA FITNESS STUDIO</div>
+    <div class="foot-links">
+      <a href="tel:+919811425388">098114 25388</a>
+      <a href="https://wa.me/919811425388" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#visit">Burari, Delhi</a>
+    </div>
+    <div>Open Mon–Sat, 6AM–10PM</div>
+  </div>
+</footer>
+
+<script>
+  // highlight today in the hours board (1=Mon ... 6=Sat, Sunday has no row)
+  var jsDay = new Date().getDay(); // 0=Sun,1=Mon,...6=Sat
+  var rows = document.querySelectorAll('.day-row');
+  rows.forEach(function(r){
+    if(parseInt(r.getAttribute('data-day'),10) === jsDay){
+      r.classList.add('today');
+    }
+  });
+  // if Sunday, no row lights up — that's accurate, studio hours aren't listed for Sunday
+
+  // scroll reveal
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:0.15});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
+
